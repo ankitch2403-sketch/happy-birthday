@@ -1,0 +1,185 @@
+<!DOCTYPE html>  <html>  
+<head>  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<style>  body {
+background-color: #fce4ec;
+height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+perspective: 1200px;
+overflow:hidden;
+}
+
+.wrapper{
+position:relative;
+}
+
+.cake-3d {
+position: relative;
+width: 250px;
+height: 250px;
+transform-style: preserve-3d;
+transform: rotateX(55deg) rotateZ(-10deg);
+cursor:pointer;
+}
+
+/* Cake Top */
+.cake-top {
+position: absolute;
+width: 250px;
+height: 250px;
+background: #2b1d14;
+clip-path: path('M125,40 C80,-20 0,20 0,85 C0,150 60,190 125,240 C190,190 250,150 250,85 C250,20 170,-20 125,40 Z');
+transform: translateZ(60px);
+display: flex;
+justify-content: center;
+align-items: center;
+box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+transition: clip-path 0.7s ease;
+}
+
+/* REALISTIC SIDE CUT */
+.cake-top.cut{
+clip-path: polygon(
+0% 0%,
+100% 0%,
+100% 70%,
+85% 100%,
+75% 70%,
+0% 100%
+);
+}
+
+.cake-side {
+position: absolute;
+width: 250px;
+height: 250px;
+background: #5d4037;
+clip-path: path('M125,40 C80,-20 0,20 0,85 C0,150 60,190 125,240 C190,190 250,150 250,85 C250,20 170,-20 125,40 Z');
+box-shadow:
+0 10px #3e2723,
+0 20px #3e2723,
+0 30px #3e2723,
+0 40px #3e2723,
+0 50px #3e2723,
+0 60px #3e2723;
+}
+
+/* Heart */
+.inner-heart {
+width: 120px;
+height: 100px;
+background: red;
+clip-path: path('M60,20 C40,-10 0,10 0,40 C0,70 30,90 60,110 C90,90 120,70 120,40 C120,10 80,-10 60,20 Z');
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.name {
+color: gold;
+font-size: 20px;
+font-weight: bold;
+}
+
+/* Plate */
+.plate {
+position: absolute;
+width: 380px;
+height: 380px;
+background: radial-gradient(circle, #fff 60%, #ddd 100%);
+border-radius: 50%;
+transform: translateZ(-10px) translate(-65px, -65px);
+z-index: -1;
+}
+
+/* Candle */
+.candle-real{
+position:absolute;
+top:0px;
+left:50%;
+transform:translateX(-50%);
+font-size:55px;
+font-weight:bold;
+color:#ff9ff3;
+z-index:100;
+text-align:center;
+}
+
+.candle-real span{
+position:relative;
+display:inline-block;
+margin:0 6px;
+}
+
+.flame{
+width:14px;
+height:20px;
+background:#f1c40f;
+border-radius:50% 50% 30% 30%;
+position:absolute;
+top:-25px;
+left:50%;
+transform:translateX(-50%);
+box-shadow:0 0 15px #f1c40f;
+animation:burn 0.2s infinite alternate;
+}
+
+@keyframes burn{
+from{ transform:translateX(-50%) scale(1); opacity:0.9;}
+to{ transform:translateX(-50%) scale(1.2); opacity:1;}
+}
+
+</style>  
+</head>  
+<body>  <div class="wrapper">    <div class="cake-3d" id="cake">  
+    <div class="cake-side"></div>  
+    <div class="cake-top" id="cakeTop">  
+      <div class="inner-heart">  
+        <div class="name">Anjali</div>  
+      </div>  
+    </div>  
+    <div class="plate"></div>  
+  </div>    <div class="candle-real">  
+    <span>1<div class="flame" id="flame1"></div></span>  
+    <span>9<div class="flame" id="flame2"></div></span>  
+  </div>  </div>  <!-- Background Music -->  <audio id="cutMusic" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+
+<script>  
+  
+/* Blow Detection */  
+navigator.mediaDevices.getUserMedia({audio:true})  
+.then(stream=>{  
+  const audioContext=new AudioContext();  
+  const mic=audioContext.createMediaStreamSource(stream);  
+  const analyser=audioContext.createAnalyser();  
+  mic.connect(analyser);  
+  const data=new Uint8Array(analyser.frequencyBinCount);  
+  
+  function detect(){  
+    analyser.getByteFrequencyData(data);  
+    let volume=data.reduce((a,b)=>a+b)/data.length;  
+    if(volume>45){  
+      document.getElementById("flame1").style.display="none";  
+      document.getElementById("flame2").style.display="none";  
+    }  
+    requestAnimationFrame(detect);  
+  }  
+  detect();  
+});  
+  
+/* Tap To Cut + Play Music */  
+let cutDone = false;  
+  
+document.getElementById("cake").addEventListener("click",function(){  
+  if(!cutDone){  
+    document.getElementById("cakeTop").classList.add("cut");  
+    document.getElementById("cutMusic").play();  
+    cutDone = true;  
+  }  
+});  
+  
+</script>  </body>  
+</html>

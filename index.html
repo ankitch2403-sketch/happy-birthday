@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anjali ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  background: radial-gradient(circle at bottom, #1a001a 0%, #000000 70%);
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  position:relative;
+}
+
+/* Floating Stars */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size:30px 30px;
+  animation:move 30s linear infinite;
+  z-index:-1;
+}
+
+@keyframes move{
+  from{background-position:0 0;}
+  to{background-position:1000px 1000px;}
+}
+
+/* Heart */
+svg{
+  width:320px;
+  height:320px;
+}
+
+path{
+  fill:rgba(255,0,120,0.1);
+  stroke:#ff2e88;
+  stroke-width:5;
+  stroke-dasharray:1500;
+  stroke-dashoffset:1500;
+  animation:draw 2s ease forwards, glow 2s ease-in-out infinite 2s;
+}
+
+@keyframes draw{
+  to{ stroke-dashoffset:0; }
+}
+
+@keyframes glow{
+  0%,100%{ filter: drop-shadow(0 0 10px #ff2e88);}
+  50%{ filter: drop-shadow(0 0 25px #ff5fa2);}
+}
+
+/* Text */
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:48px;
+  margin-top:20px;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+  animation-delay:1.5s;
+  text-align:center;
+  text-shadow:0 0 15px rgba(255,0,120,0.8);
+}
+
+span{
+  font-family:'Poppins', sans-serif;
+  font-size:22px;
+  display:block;
+  margin-top:10px;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* Button */
+button{
+  margin-top:35px;
+  padding:12px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff2e88,#ff5fa2);
+  color:white;
+  cursor:pointer;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+  animation-delay:2.5s;
+  box-shadow:0 0 20px rgba(255,0,120,0.6);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  bottom:-150px;
+  width:40px;
+  height:60px;
+  background:radial-gradient(circle at 30% 30%, #ff5fa2, #ff0066);
+  border-radius:50%;
+  animation:float 10s linear infinite;
+}
+
+.balloon::after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:40px;
+  background:white;
+  bottom:-40px;
+  left:50%;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0) translateX(0);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-110vh) translateX(50px);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg viewBox="0 0 512 512">
+<path d="M471.7 73.3c-54.5-46.4-136-38.9-186.4 13.5L256 116l-29.3-29.2c-50.4-52.4-131.9-59.9-186.4-13.5C-7.3 120.5-10.6 207.3 29.5 250.5l193.6 199.8c6 6.2 15.6 6.2 21.6 0l193.6-199.8c40.1-43.2 36.8-130-6.6-177.2z"/>
+</svg>
+
+<h1>Happy Birthday Anjali ❤️
+<span>Made with love</span>
+</h1>
+
+<button onclick="goToCake()">🎂 Cut The Cake</button>
+
+<!-- Balloons -->
+<div class="balloon" style="left:10%; animation-delay:0s;"></div>
+<div class="balloon" style="left:30%; animation-delay:2s;"></div>
+<div class="balloon" style="left:60%; animation-delay:4s;"></div>
+<div class="balloon" style="left:80%; animation-delay:1s;"></div>
+
+<script>
+function goToCake(){
+  window.location.href="cake.html";
+}
+</script>
+
+</body>
+</html>
